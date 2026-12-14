@@ -1,0 +1,81 @@
+/* VIP-TRADERS wow effects */
+.wow-lock{overflow:hidden}
+.wow-intro{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;font-family:Poppins,sans-serif;text-align:center;color:#fff}
+.wow-intro>i{position:absolute;top:0;bottom:0;width:50.5%;background:#090909;transition:transform 1s cubic-bezier(.8,0,.2,1)}
+.wow-intro>i.l{left:0}.wow-intro>i.r{right:0}
+.wow-intro>div{position:relative;transition:opacity .4s,transform .4s}
+.wow-intro.open>i.l{transform:translateX(-100%)}.wow-intro.open>i.r{transform:translateX(100%)}
+.wow-intro.open>div{opacity:0;transform:scale(1.6)}
+.wow-rings{position:relative;display:grid;place-items:center;width:160px;height:160px;margin:auto}
+.wow-rings::before,.wow-rings::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--gold);border-bottom-color:var(--gold);animation:wowTurn 1.4s linear infinite}
+.wow-rings::after{inset:14px;animation-direction:reverse;animation-duration:1s}
+.wow-rings b{font-size:46px;color:var(--gold)}
+.wow-intro h2{letter-spacing:12px;margin-top:18px}
+.wow-intro strong{display:block;color:var(--gold-light);font-size:22px}
+.wow-intro u{display:block;width:220px;height:3px;background:#333;margin:8px auto}
+.wow-intro s{display:block;height:100%;width:0;background:var(--gold)}
+@keyframes wowTurn{to{transform:rotate(360deg)}}
+
+/* hover zoom */
+@media (hover:hover){
+ .fx-photo img,.product-image-wrap img,.main-product-image-wrap img,.wow-stage img{transform-origin:var(--zx,50%) var(--zy,50%);transition:transform .25s,opacity .5s}
+ .fx-card .fx-photo:hover img,.product-card .product-image-wrap:hover img,.main-product-image-wrap:hover img,.wow-stage:hover img{transform:scale(2.2)}
+}
+.main-product-image-wrap,.product-image-wrap{overflow:hidden}
+.wow-stage.zoomed img{transform:scale(2.2)}
+.fx-card{position:relative}
+.fx-card::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;border:2px solid var(--gold);opacity:0;transition:.3s}
+.fx-card:hover::before{opacity:1;box-shadow:inset 0 0 25px rgba(216,179,106,.35)}
+
+/* popup */
+.wow-modal{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .35s}
+.wow-modal.show{opacity:1}
+.wow-box{position:relative;width:min(980px,100%);max-height:92vh;overflow:auto;overscroll-behavior:contain;background:#fff;color:#090909;border-radius:22px;border:1px solid var(--gold);transform:scale(.7) rotateX(25deg);transition:transform .45s cubic-bezier(.2,1.3,.4,1);outline:0}
+.wow-modal.show .wow-box{transform:none}
+.wow-x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:#090909;color:var(--gold);transition:.3s}
+.wow-x:hover{transform:rotate(90deg)}
+.wow-spin{min-height:340px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
+.wow-spin i{width:64px;height:64px;border-radius:50%;border:4px solid #eee;border-top-color:var(--gold);animation:wowTurn .8s linear infinite}
+.wow-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:24px;clear:both}
+.wow-body>div{animation:wowUp .5s both}
+.wow-body>div+div{animation-delay:.12s}
+.wow-stage{aspect-ratio:1;border-radius:16px;overflow:hidden;background:#f4f4f4;cursor:zoom-in}
+.wow-stage img{width:100%;height:100%;object-fit:contain}
+.wow-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:12px}
+.wow-thumbs button{aspect-ratio:1;padding:0;border:2px solid #ddd;border-radius:10px;overflow:hidden;background:none;animation:wowUp .4s both;animation-delay:calc(var(--i) * 45ms)}
+.wow-thumbs button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.wow-thumbs img{width:100%;height:100%;object-fit:cover}
+.wow-info{display:flex;flex-direction:column;gap:12px}
+.wow-info small{color:#a5813c;font-weight:800;text-transform:uppercase;letter-spacing:2px}
+.wow-info h2{font-size:24px;line-height:1.25}
+.wow-price{font-size:26px;font-weight:800}
+.wow-price del{font-size:15px;color:#999}
+.wow-price em{font-size:12px;font-style:normal;background:#c62828;color:#fff;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.wow-pick{font-weight:800;color:#a5813c}
+.wow-desc{white-space:pre-line;color:#555;font-size:14px}
+.wow-info ul{margin-left:18px;font-size:14px}
+.wow-add,.wow-wa{display:block;text-align:center;padding:14px;border:0;border-radius:40px;font-weight:800;background:#090909;color:var(--gold-light)}
+.wow-wa{background:#1faa53;color:#fff}
+.wow-full{text-align:center;font-size:13px;text-decoration:underline}
+@keyframes wowUp{from{opacity:0;transform:translateY(30px)}}
+
+/* figures + scroll effects */
+.wow-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:50px 6%;background:#090909;color:#fff;text-align:center}
+.wow-stats b{display:block;font-family:Poppins,sans-serif;font-size:clamp(32px,6vw,56px);color:var(--gold)}
+.wow-stats span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#bbb}
+.fx-grid .fx-reveal:nth-child(4n+1){translate:-70px 30px}
+.fx-grid .fx-reveal:nth-child(4n){translate:70px 30px}
+.fx-grid .fx-reveal{scale:.85;transition:opacity .7s var(--d,0ms),translate .7s var(--d,0ms),scale .7s var(--d,0ms),transform .2s}
+.fx-grid .fx-reveal.in,.fx-grid .fx-reveal.in:nth-child(n){translate:0 0;scale:1}
+.fx-cats .fx-reveal{rotate:y 70deg;transition:opacity .8s,translate .8s,rotate .8s,transform .2s}
+.fx-cats .fx-reveal.in{rotate:y 0deg}
+.wow-word{display:inline-block;transition:transform .6s calc(var(--i) * 90ms),opacity .6s calc(var(--i) * 90ms)}
+.fx-reveal:not(.in) .wow-word{opacity:0;transform:translateY(40px) rotate(8deg)}
+
+@media (max-width:700px){
+ .wow-body{grid-template-columns:minmax(0,1fr);padding:14px}
+ .wow-stats{grid-template-columns:repeat(2,1fr);padding:35px 5%}
+ .fx-grid .fx-reveal:nth-child(n){translate:0 40px}
+ .fx-grid .fx-reveal.in:nth-child(n){translate:0 0}
+}
+@media (prefers-reduced-motion:reduce){.fx-cats .fx-reveal{rotate:none}.fx-grid .fx-reveal{scale:1;translate:none}}
