@@ -1,0 +1,63 @@
+/* VIP-TRADERS pro features */
+.pro-icon{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:#151515;color:var(--gold);font-size:17px;transition:.3s}
+.pro-icon:hover{border-color:var(--gold);transform:translateY(-3px)}
+.pro-icon i{position:absolute;top:-4px;right:-4px;min-width:18px;border-radius:10px;background:var(--gold);color:#090909;font:800 10px/18px sans-serif}
+.header-actions{display:flex;align-items:center;gap:8px}
+.product-card{position:relative}
+.pro-heart{position:absolute;right:10px;top:44px;z-index:4;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.95);color:#090909;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.pro-heart.on{color:#e0245e}
+
+.pro-shade{position:fixed;inset:0;z-index:2600;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:.35s}
+.pro-shade.open{opacity:1;visibility:visible}
+.pro-drawer{position:fixed;top:0;right:0;bottom:0;z-index:2601;width:min(400px,92vw);background:#0e0e0e;color:#fff;border-left:1px solid var(--gold);display:flex;flex-direction:column;transform:translateX(105%);visibility:hidden;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility .45s}
+.pro-drawer.open{transform:none;visibility:visible}
+.pro-drawer header,.pro-drawer footer{padding:18px;display:flex;justify-content:space-between;align-items:center}
+.pro-drawer footer{flex-direction:column;gap:10px;border-top:1px solid var(--border)}
+.pro-drawer footer p{width:100%;display:flex;justify-content:space-between}
+.pro-go{width:100%;text-align:center;padding:14px;border-radius:40px;background:var(--gold);color:#090909;font-weight:800}
+.pro-close{width:36px;height:36px;border:0;border-radius:50%;background:#222;color:var(--gold)}
+.pro-list{flex:1;overflow:auto;padding:0 18px}
+.pro-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(216,179,106,.2);font-size:13px;animation:wowPro .4s both}
+.pro-row img{width:70px;height:70px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.pro-row>div{display:flex;flex-direction:column;gap:4px}
+.pro-row b{color:var(--gold-light)}
+.pro-qty{display:flex;align-items:center;gap:10px}
+.pro-qty button{min-width:28px;height:28px;border:1px solid #444;border-radius:14px;background:none;color:#fff;padding:0 8px}
+.pro-empty{text-align:center;color:#999;padding:30px 0}
+@keyframes wowPro{from{opacity:0;transform:translateX(30px)}}
+
+.pro-search{position:fixed;inset:0;z-index:2700;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);display:none;padding:8vh 16px}
+.pro-search.open{display:block}
+.pro-search>div{max-width:620px;margin:auto;background:#0e0e0e;color:#fff;border:1px solid var(--gold);border-radius:20px;padding:14px;animation:wowPro .3s both}
+.pro-search input{width:100%;padding:15px 20px;border-radius:40px;border:1px solid #333;background:#1a1a1a;color:#fff}
+.pro-results{max-height:60vh;overflow:auto}
+
+.pro-recent{padding:40px max(5%,calc((100% - 1200px)/2))}
+.product-details-section .pro-recent{padding:40px 0}
+.pro-recent h2{margin-bottom:18px;font-size:22px}
+.pro-recent>div{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.pro-recent a{flex:0 0 160px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;font-size:12px}
+.pro-recent img{width:160px;height:160px;object-fit:cover;border-radius:14px;transition:.3s}
+.pro-recent a:hover img{transform:translateY(-6px);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+
+.pro-wa{position:fixed;left:18px;bottom:22px;z-index:900;width:54px;height:54px;border-radius:50%;background:#1faa53;display:grid;place-items:center;font-size:26px;animation:proPulse 2s infinite}
+@keyframes proPulse{0%{box-shadow:0 0 0 0 rgba(31,170,83,.6)}100%{box-shadow:0 0 0 18px rgba(31,170,83,0)}}
+
+@media (max-width:700px){
+ .header-container{gap:8px}.brand{min-width:0}.brand-logo{width:70px}
+ .header-actions{gap:5px}.pro-icon{width:34px;height:34px;font-size:14px}
+ .cart-button>span:nth-child(2){display:none}
+}
+@media (max-width:360px){.pro-theme{display:none}}
+
+/* dark mode */
+html.pro-dark body,.pro-dark .categories-section,.pro-dark .featured-section,.pro-dark .benefits-section,.pro-dark .community{background:#0b0b0b;color:#eee}
+.pro-dark :is(.fx-card,.product-card,.cart-item,.cart-summary,.empty-cart,.checkout-form-section,.checkout-summary,.payment-method,.contact-card,.whatsapp-card,.review-card,.pd-details,.product-delivery-note,.variant-current){background:#171717;color:#eee;border-color:#2c2c2c}
+.pro-dark :is(.fx-photo,.fx-photo img,.product-image-wrap,.main-product-image-wrap,.cart-item-image,.checkout-item-image){background:#202020}
+.pro-dark :is(input,select,textarea,.like-btn,.product-thumbnail,.clear-cart-button,.cart-quantity button,.product-quantity-control button,.fx-chips button){background:#171717;color:#eee;border-color:#444}
+.pro-dark .fx-chips button.on{background:var(--gold);color:#090909}
+.pro-dark :is(.cart-item,.cart-summary,.checkout-form-section,.checkout-summary,.payment-method,.contact-card,.whatsapp-card,.review-card,.empty-cart) :is(h1,h2,h3,h4,label,strong,p,span,div){color:#eee}
+.pro-dark :is(.product-details-info h1,.product-details-info strong,.section-heading h2,.product-card h3,.current-price){color:#fff}
+.pro-dark .shop-admin-tools,.pro-dark .admin-picture-result,.pro-dark .whatsapp-sent-confirmation{background:#171717;color:#eee;border-color:#2c2c2c}
+.pro-dark :is(.shop-admin-tools,.admin-picture-result) :is(label,strong,p,span,h3){color:#eee}
+.pro-dark .product-details-description{color:#c8c8c8}
